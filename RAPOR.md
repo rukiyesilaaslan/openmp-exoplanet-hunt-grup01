@@ -136,3 +136,11 @@
 ## 9. Hazır kod ve yapay zekâ beyanı
 
 [Hazır koddan ya da yapay zekâ araçlarından alınan her parça burada belirtilmelidir: hangi dosya, hangi kısım, hangi araç. Kullanılmadıysa "Kullanılmamıştır." yazılmalıdır.]
+
+## Veri atıfları
+
+- This work includes data collected by the TESS mission. Funding for the TESS mission is provided by NASA's Science Mission Directorate.
+- TESS SPOC 2 dakikalık ışık eğrileri, MAST: doi:10.17909/t9-nmc8-f686
+- G. R. Ricker vd., "Transiting Exoplanet Survey Satellite (TESS)," JATIS, 1(1), 014003, 2015.
+- J. M. Jenkins vd., "The TESS science processing operations center," Proc. SPIE 9913, 2016.
+- This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP; doi:10.26134/ExoFOP5) website, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.
