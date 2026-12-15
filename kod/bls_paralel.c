@@ -147,23 +147,38 @@ static double secim_d(double *a, int n, int k)   /* secim()'in double sürümü 
     return a[k];
 }
 
+#ifndef DETREND_PARALEL
+#define DETREND_PARALEL 1
+#endif
+static int ilk_buyukesit(const double *t, int n, double v)   /* t[j] >= v olan ilk j */
+{ int lo = 0, hi = n; while (lo < hi) { int o = (lo + hi) / 2; if (t[o] < v) lo = o + 1; else hi = o; } return lo; }
+static int ilk_buyuk(const double *t, int n, double v)       /* t[j] > v olan ilk j */
+{ int lo = 0, hi = n; while (lo < hi) { int o = (lo + hi) / 2; if (t[o] <= v) lo = o + 1; else hi = o; } return lo; }
+
 /* Kayan medyanla normalize eder, parlamaları atar, ortalamayı sıfırlar.
- * Çıktı: tt[], x[] (en çok n eleman), dönüş: kalan nokta sayısı. */
-static int detrend(const Yildiz *y, double W, double *tt, float *x)
+ * Çıktı: tt[], x[] (en çok n eleman), dönüş: kalan nokta sayısı.
+ * İ4: her noktanın medyanı bağımsız, paralel hesaplanır; sıkıştırma, MAD ve ortalama seri. */
+static int detrend(const Yildiz *y, double W, double *tt, float *x, int ic)
 {
-    int n = y->n, lo = 0, hi = 0, m = 0;
+    int n = y->n, m = 0;
     float *tampon = malloc((size_t)n * sizeof(float));
-    /* TODO(OpenMP) [İ4]: her noktanın medyanı bağımsızdır. Sıkıştırma (m++) ve iki işaretçi
-     * (lo, hi) döngüyü sıralı yapar: önce x[i]'yi paralel hesaplayıp sonra sıkıştırın. */
-    for (int i = 0; i < n; i++) {
-        while (y->t[lo] < y->t[i] - 0.5 * W) lo++;
-        while (hi < n && y->t[hi] <= y->t[i] + 0.5 * W) hi++;
-        int w = hi - lo;
-        memcpy(tampon, y->f + lo, (size_t)w * sizeof(float));
-        float med = secim(tampon, w, w / 2);
-        float v = y->f[i] / med - 1.0f;
-        if (isfinite(v)) { tt[m] = y->t[i]; x[m] = v; m++; }
+    float *v = malloc((size_t)n * sizeof(float));
+    #pragma omp parallel if(ic && DETREND_PARALEL)
+    {
+        float *tp = malloc((size_t)n * sizeof(float));      /* thread'e özel, bir kez */
+        #pragma omp for schedule(static)
+        for (int i = 0; i < n; i++) {
+            int lo = ilk_buyukesit(y->t, n, y->t[i] - 0.5 * W);
+            int hi = ilk_buyuk(y->t, n, y->t[i] + 0.5 * W);
+            int w = hi - lo;
+            memcpy(tp, y->f + lo, (size_t)w * sizeof(float));
+            v[i] = y->f[i] / secim(tp, w, w / 2) - 1.0f;
+        }
+        free(tp);
     }
+    for (int i = 0; i < n; i++)
+        if (isfinite(v[i])) { tt[m] = y->t[i]; x[m] = v[i]; m++; }
+    free(v);
     /* Yukarı yönlü aykırı değerler (parlama): 4 × 1,4826 × MAD üstü atılır. */
     for (int i = 0; i < m; i++) tampon[i] = fabsf(x[i]);
     float sig = 1.4826f * secim(tampon, m, m / 2);
@@ -287,7 +302,7 @@ static void yildiz_ara(const Yildiz *y, const Ayar *a, Aday *c)
 {
     double *tt = malloc((size_t)y->n * sizeof(double));
     float *x = malloc((size_t)y->n * sizeof(float));
-    int m = detrend(y, a->detrend_gun, tt, x);
+    int m = detrend(y, a->detrend_gun, tt, x, 0);   /* TODO: B'nin PR'ından sonra 0 yerine ic */
     if (a->onbin_gun > 0) m = onbin(tt, x, m, a->onbin_gun);
 
     memset(c, 0, sizeof *c);
