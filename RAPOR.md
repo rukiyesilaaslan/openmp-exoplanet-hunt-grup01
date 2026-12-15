@@ -90,7 +90,7 @@
 
 | Sürüm | S/N 5–10 | S/N 10–15 | S/N 15–25 | Tümü | Yanlış alarm | Süre (s), p = P_fiz |
 |---|---|---|---|---|---|---|
-| Seri referans | | | | | | — |
+| Seri referans | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | — |
 | Paralel (son strateji) | | | | | | |
 | Paralel + `--onbin 10` (İ3) | | | | | | |
 
