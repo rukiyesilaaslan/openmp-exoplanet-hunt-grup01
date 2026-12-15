@@ -34,7 +34,8 @@
  * 2 = dış döngü, LPT sırası + dynamic,1
  * 3 = yalnız iç (periyot) paralellik       (B'nin işi)
  * 4 = iç içe parallel for                   (Z4)
- * 5 = task + taskloop (Z4): yıldız başına task, periyotlar taskloop */
+ * 5 = task + taskloop (Z4): yıldız başına task, periyotlar taskloop
+ * 6 = hibrit (Z4): pahalı yıldızlar tek tek iç paralellikle, kalanlar dış dynamic,1 */
 #ifndef STRATEJI
 #define STRATEJI 2
 #endif
@@ -511,6 +512,27 @@ static void hepsini_isle(void *arg)
     /* paralel bölgenin sonundaki örtük bariyer tüm task'ların bitmesini bekler */
     free(sira);
     havuz_sil();
+    
+#elif STRATEJI == 6
+    /* Z4, hibrit (fikir: Cemile, bls_z4b.c): maliyeti (n × T) toplam maliyetin 1/p'sinden
+     * büyük yıldızlar tek tek iç paralellikle; kalanlar dış dynamic,1 ile. */
+    int p = omp_get_max_threads();
+    int *sira = lpt_sirala(is->y, is->m);             /* azalan maliyet */
+    double toplam = 0.0;
+    for (int k = 0; k < is->m; k++)
+        toplam += (double)is->y[k].n * (is->y[k].t[is->y[k].n - 1] - is->y[k].t[0]);
+    int nb = 0;                                       /* ilk nb yıldız "büyük" */
+    while (nb < is->m) {
+        const Yildiz *yy = &is->y[sira[nb]];
+        if ((double)yy->n * (yy->t[yy->n - 1] - yy->t[0]) <= toplam / p) break;
+        nb++;
+    }
+    for (int q = 0; q < nb; q++)
+        yildiz_ara(&is->y[sira[q]], is->a, &is->c[sira[q]], 1);
+    #pragma omp parallel for schedule(dynamic, 1)
+    for (int q = nb; q < is->m; q++)
+        yildiz_ara(&is->y[sira[q]], is->a, &is->c[sira[q]], 0);
+    free(sira);
 #endif
 }
 

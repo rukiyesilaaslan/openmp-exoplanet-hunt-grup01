@@ -13,13 +13,15 @@ bls_seri: bls_seri.c $(BENCH)/bench.h
 # ---------------------------------------------------------------- paralel sürüm (grup 01)
 # Tüm stratejiler tek kaynaktan (bls_paralel.c) -DSTRATEJI=... ile derlenir.
 # 1 = dış (schedule SCHED_TUR), 2 = dış LPT + dynamic,1, 3 = yalnız iç,
-# 4 = iç içe parallel for, 5 = task + taskloop (son strateji)
+# 4 = iç içe parallel for, 5 = task + taskloop, 6 = hibrit
 # İ1: -fno-trapping-math, floor() ve double->int dönüşümünün vektörleşmesine izin verir
 # (yalnız kayan nokta istisna bayraklarını etkiler, sonuç değerleri değişmez).
 PAR = $(CC) $(CFLAGS) -fno-trapping-math -I$(BENCH) -o $@ bls_paralel.c -lm
 
-bls_paralel: bls_paralel.c $(BENCH)/bench.h
-	$(PAR) -DSTRATEJI=5 -DYONTEM_ADI=\"son_task_taskloop\"
+bls_paralel: bls_paralel.c $(BENCH)/bench.h        # son strateji (Z4): hibrit
+	$(PAR) -DSTRATEJI=6 -DYONTEM_ADI=\"son_hibrit\"
+bls_task: bls_paralel.c $(BENCH)/bench.h
+	$(PAR) -DSTRATEJI=5 -DG_PERIYOT=512 -DYONTEM_ADI=\"task_taskloop_gs512\"
 bls_dis_static: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=1 -DSCHED_TUR=omp_sched_static -DSCHED_CHUNK=0 -DYONTEM_ADI=\"dis_static\"
 bls_dis_dyn: bls_paralel.c $(BENCH)/bench.h
@@ -32,6 +34,8 @@ bls_ic: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=3 -DYONTEM_ADI=\"ic_periyot\"
 bls_icice: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=4 -DYONTEM_ADI=\"ic_ice\"
+bls_hibrit: bls_paralel.c $(BENCH)/bench.h
+	$(PAR) -DSTRATEJI=6 -DYONTEM_ADI=\"hibrit\"
 
 # Araştırma hedefleri: iç döngü chunk boyu (Tablo 6) ve seri detrend (İ4, Tablo 5)
 bls_ic_c16: bls_paralel.c $(BENCH)/bench.h
@@ -42,7 +46,7 @@ bls_ic_seridetrend: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=3 -DDETREND_PARALEL=0 -DYONTEM_ADI=\"ic_seri_detrend\"
 
 STRATEJILER = bls_paralel bls_dis_static bls_dis_dyn bls_dis_guided bls_dis_lpt bls_ic bls_icice \
-              bls_ic_c16 bls_ic_c256 bls_ic_seridetrend
+              bls_hibrit bls_task bls_ic_c16 bls_ic_c256 bls_ic_seridetrend
 stratejiler: bls_seri $(STRATEJILER)
 
 # ---------------------------------------------------------------- sentetik girdiler
