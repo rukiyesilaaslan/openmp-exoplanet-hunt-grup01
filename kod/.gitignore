@@ -1,0 +1,13 @@
+# derlenmiş programlar ve yerel çıktılar (depoya girmez)
+bls_seri
+bls_paralel
+bls_dis_*
+bls_ic
+bls_ic_*
+bls_icice
+bls_hibrit
+bls_task
+bls_gs*
+*.o
+*.lcb
+*.csv
