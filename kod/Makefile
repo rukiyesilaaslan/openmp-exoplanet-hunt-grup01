@@ -14,7 +14,9 @@ bls_seri: bls_seri.c $(BENCH)/bench.h
 # Tüm stratejiler tek kaynaktan (bls_paralel.c) -DSTRATEJI=... ile derlenir.
 # 1 = dış (schedule SCHED_TUR), 2 = dış LPT + dynamic,1, 3 = yalnız iç,
 # 4 = iç içe parallel for, 5 = task + taskloop (son strateji)
-PAR = $(CC) $(CFLAGS) -I$(BENCH) -o $@ bls_paralel.c -lm
+# İ1: -fno-trapping-math, floor() ve double->int dönüşümünün vektörleşmesine izin verir
+# (yalnız kayan nokta istisna bayraklarını etkiler, sonuç değerleri değişmez).
+PAR = $(CC) $(CFLAGS) -fno-trapping-math -I$(BENCH) -o $@ bls_paralel.c -lm
 
 bls_paralel: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=5 -DYONTEM_ADI=\"son_task_taskloop\"
