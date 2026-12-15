@@ -31,8 +31,17 @@ bls_ic: bls_paralel.c $(BENCH)/bench.h
 bls_icice: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=4 -DYONTEM_ADI=\"ic_ice\"
 
-STRATEJILER = bls_paralel bls_dis_static bls_dis_dyn bls_dis_guided bls_dis_lpt bls_ic bls_icice
-stratejiler: $(STRATEJILER)
+# Araştırma hedefleri: iç döngü chunk boyu (Tablo 6) ve seri detrend (İ4, Tablo 5)
+bls_ic_c16: bls_paralel.c $(BENCH)/bench.h
+	$(PAR) -DSTRATEJI=3 -DIC_CHUNK=16 -DYONTEM_ADI=\"ic_chunk16\"
+bls_ic_c256: bls_paralel.c $(BENCH)/bench.h
+	$(PAR) -DSTRATEJI=3 -DIC_CHUNK=256 -DYONTEM_ADI=\"ic_chunk256\"
+bls_ic_seridetrend: bls_paralel.c $(BENCH)/bench.h
+	$(PAR) -DSTRATEJI=3 -DDETREND_PARALEL=0 -DYONTEM_ADI=\"ic_seri_detrend\"
+
+STRATEJILER = bls_paralel bls_dis_static bls_dis_dyn bls_dis_guided bls_dis_lpt bls_ic bls_icice \
+              bls_ic_c16 bls_ic_c256 bls_ic_seridetrend
+stratejiler: bls_seri $(STRATEJILER)
 
 # ---------------------------------------------------------------- sentetik girdiler
 # Depoya konmaz; her makinede aynı tohumla aynı dosya üretilir.
