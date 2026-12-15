@@ -302,7 +302,10 @@ static void ozellikler(const double *tt, const float *x, int m, Aday *c)
 }
 
 #ifndef G_PERIYOT
-#define G_PERIYOT 256     /* STRATEJI 5: taskloop grainsize (64–512 arası ölçülecek) */
+/* STRATEJI 5: taskloop grainsize. p=6'da G2: 64-256 -> ~3,4 s, 512 -> 1,35 s.
+ * Küçük grainsize çok parça üretir; libgomp kuyrukta 64 x p'den fazla görev varken yeni
+ * görevi oluşturan thread'de hemen çalıştırır, taskloop fiilen seriye düşer. */
+#define G_PERIYOT 512
 #endif
 
 #if STRATEJI == 5
