@@ -1,13 +1,11 @@
-# Ötegezegen Avı: Grup NN Raporu
-
-> Bu dosya bir şablondur. Köşeli parantez içindeki açıklamalar silinip yerine grubun metni yazılmalıdır. Tablolar dışındaki metin toplamda en çok 1500 kelime olmalıdır. Şekiller `sekil/` klasörüne konmalı ve rapora `![Şekil 1](sekil/...)` biçiminde eklenmelidir.
+# Ötegezegen Avı: Grup 01 Raporu
 
 | Alan | Değer |
 |---|---|
-| Grup | NN |
-| Sözcü öğrenci no | 23\*\*\*490 biçiminde |
-| Depo | https://github.com/kullanici/openmp-exoplanet-hunt-grupNN |
-| Gerçek veri | Sektör 61, `grupNN.lcb` |
+| Grup | 01 |
+| Sözcü öğrenci no | 23\*\*\*490 |
+| Depo | https://github.com/rukiyesilaaslan/openmp-exoplanet-hunt-grup01 |
+| Gerçek veri | Sektör 61, `grup01.lcb` |
 
 ## 1. Özet
 
@@ -135,15 +133,15 @@
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
+| Rukiye Sıla Aslan, 23\*\*\*490 | Z1 (dış döngü, `static`/`dynamic`/`guided`), İ2 (LPT sıralaması), Z4 (strateji 5/6 dağıtımı, son strateji kararı) | Ölçüm altyapısı (`olc.sh`, `sunucu_is.sh`, Makefile hedefleri), sunucu ölçümleri, depo yönetimi ve PR incelemeleri, teslim |
+| Hayrunnisa Köle, 23\*\*\*816 | Z2 (periyot döngüsü), Z3 (`reduction` ve `declare reduction` argmax), İ1 (`simd` katlama ve kutu tarama), Z4 iç kısım (`ic` bayrağı, tampon havuzu, `taskloop`) | İç döngü chunk ve `taskloop` grainsize ölçümleri (Tablo 6a, 6b), `-fopt-info-vec` incelemesi |
 | Cemile Yerlikaya, 24\*\*\*839 | İ4 (paralel detrend) | D seri referansı ve doğrulama, `--onbin 10` (İ3), sınıf provası, gerçek dilim, katalog, inceleme formları, veri atıfları |
-| | | |
-| | | |
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
 **Yapay zekâ:**
 
-**Hazır kod:** `bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları ödev deposundan geldiği gibi kullanılmıştır, değiştirilmemiştir.
+**Hazır kod:** `bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları ödev deposundan geldiği gibi kullanılmıştır, değiştirilmemiştir. Başka bir gruptan fikir ya da kod alınmamıştır.
 
 ## Veri atıfları
 
