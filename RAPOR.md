@@ -90,9 +90,9 @@
 
 | Sürüm | S/N 5–10 | S/N 10–15 | S/N 15–25 | Tümü | Yanlış alarm | Süre (s), p = P_fiz |
 |---|---|---|---|---|---|---|
-| Seri referans | | | | | | — |
-| Paralel (son strateji) | | | | | | |
-| Paralel + `--onbin 10` (İ3) | | | | | | |
+| Seri referans | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | — |
+| Paralel (son strateji) | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | [sunucuda ölçülecek] |
+| Paralel + `--onbin 10` (İ3) | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | [sunucuda ölçülecek] |
 
 [Paralel sürümün seri sürümle aynı adayları verip vermediği; `--onbin` kullanıldıysa geri bulmadaki değişim.]
 
@@ -102,13 +102,13 @@
 
 | Alan | Sentetik prova | Gerçek sektör |
 |---|---|---|
-| Grup / sektör | | |
-| Dilimdeki TIC sayısı / indirilen / atlanan | | — |
-| Toplam nokta sayısı | | |
+| Grup / sektör | 01 / sentetik | |
+| Dilimdeki TIC sayısı / indirilen / atlanan | 100 / – / – | — |
+| Toplam nokta sayısı | 1.695.280 | |
 | Süre (s), p = P_fiz | | |
-| Güçlü aday sayısı | | |
-| Bilinen TOI geri bulma (bulunan / dilimdeki) | | |
-| `yanlis_pozitif_adayi` / `incelenecek` | | |
+| Güçlü aday sayısı | 66 | |
+| Bilinen TOI geri bulma (bulunan / dilimdeki) | 32/35 | |
+| `yanlis_pozitif_adayi` / `incelenecek` | 14 / 23 | |
 
 **Tablo 9. İnceleme formları özeti**
 
@@ -121,7 +121,13 @@
 
 ## 7. Tartışma
 
-[Karşılaşılan sorunlar, beklenmeyen sonuçlar ve daha fazla zaman olsaydı denenecekler.]
+**Derleme ve platform.** Dizüstünde (macOS) Apple clang `-fopenmp` seçeneğini desteklemediğinden derleme Homebrew gcc-16 ile yapılmıştır. Bu platformda libgomp thread bağlamayı desteklemediği için `OMP_PLACES` ve `OMP_PROC_BIND` etkisiz kalmıştır; bu nedenle P/E çekirdek farkına ilişkin yorum sunucu ölçümlerine dayandırılmıştır.
+
+**Önceden binleme (İ3).** `--onbin 10`, D kümesinde dizüstü ölçümünde süreyi 48,6 s'den 14,2 s'ye (yaklaşık 3,4 kat) indirmiş, geri bulma oranı ise değişmemiştir (95/124, 0,766). 2 dakikalık örneklemin 10 dakikalık kutulara indirilmesi, bu sentetik kümede tespit duyarlılığını etkilememiştir.
+
+**Geri bulmadaki zayıf noktalar.** Geri bulma S/N 5–10 aralığında 0,44'e düşmektedir. En belirgin kayıp `aktif_gezegen` senaryosundadır (9/23, 0,39): güçlü leke dönmesi detrend adımını zorlamaktadır. Sistematik sinyallerin 14/19'unda momentum boşaltma periyodu (ya da harmoniği) bulunmuş, örten çiftlerin 27/27'si bayraklanmıştır. Daha fazla zaman olsaydı aktif yıldızlar için detrend penceresinin uyarlanması denenebilirdi.
+
+**Sınıf provası.** 100 yıldızlık sentetik dilimde bilinen TOI geri bulma 32/35, güçlü aday sayısı 66'dır; gerçek sektör sonuçları Tablo 8'in ikinci sütunundadır.
 
 ## 8. Görev dağılımı
 
@@ -129,10 +135,20 @@
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
-| | | |
+| Cemile Yerlikaya, 24\*\*\*839 | İ4 (paralel detrend) | D seri referansı ve doğrulama, `--onbin 10` (İ3), sınıf provası, gerçek dilim, katalog, inceleme formları, veri atıfları |
 | | | |
 | | | |
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
-[Hazır koddan ya da yapay zekâ araçlarından alınan her parça burada belirtilmelidir: hangi dosya, hangi kısım, hangi araç. Kullanılmadıysa "Kullanılmamıştır." yazılmalıdır.]
+**Yapay zekâ:** Claude (Anthropic) bu çalışmada şu işlerde kullanılmıştır: terminal komutlarının ve RAPOR.md'ye tablo satırı ekleyen küçük Python betiklerinin hazırlanması, §7 Tartışma ve video Problem bölümü metinlerinin taslağı, hata ayıklama (gcc-16 derlemesi, Drive indirmesi). Sayısal sonuçlar grubun kendi koşularından alınmış ve kontrol edilmiştir.
+
+**Hazır kod:** `bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları ödev deposundan geldiği gibi kullanılmıştır, değiştirilmemiştir.
+
+## Veri atıfları
+
+- This work includes data collected by the TESS mission. Funding for the TESS mission is provided by NASA's Science Mission Directorate.
+- TESS SPOC 2 dakikalık ışık eğrileri, MAST: doi:10.17909/t9-nmc8-f686
+- G. R. Ricker vd., "Transiting Exoplanet Survey Satellite (TESS)," JATIS, 1(1), 014003, 2015.
+- J. M. Jenkins vd., "The TESS science processing operations center," Proc. SPIE 9913, 2016.
+- This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP; doi:10.26134/ExoFOP5) website, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.
