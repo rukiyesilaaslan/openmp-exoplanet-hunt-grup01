@@ -50,6 +50,12 @@
 #endif
 /* B'nin iç "parallel for" bölgeleri yalnız 3 ve 4'te açılır */
 #define IC_AKTIF (STRATEJI == 3 || STRATEJI == 4)
+#ifndef KUTU_SIMD
+/* İ1: 1 = dallanmasız kutu tarama (simd, vektörleşiyor), 0 = seri kodun dallı taraması.
+ * Ölçümde 1 daha yavaş çıktı (p=6 G1 1,43 -> 2,11 s): dallanmasız sürüm her pencerede bölme
+ * yapıyor, dallı sürüm yalnız iyileşmede; dal tahmini iyi çalıştığından 0 varsayılan. */
+#define KUTU_SIMD 0
+#endif
 #ifndef IC_CHUNK
 #define IC_CHUNK 64                /* periyot döngüsü chunk'ı (G3'te 1–256 arası fark %5 içinde) */
 #endif
@@ -255,7 +261,28 @@ static double bls_periyot(const double *tt, const float *x, int m, double P, con
     for (int d = 0; d < a->nsure; d++) {
         int k = a->kutu_sure[d];
         if (k > a->qmax * nb) break;
-        /* TODO(OpenMP) [simd]: bu iç döngü dallanmasız yazılırsa vektörleşir (max indirgemesi). */
+#if KUTU_SIMD
+        /* İ1: kutu tarama iki geçiş. (1) Dallanmasız güç + max indirgemesi (simd): geçersiz
+         * pencere 0 verir (koşul seçimle, if yok). (2) Yalnız bu süre iyileştirdiyse, max'ı veren
+         * ilk j aranır (aynı ifade, aynı değer): eşitlikte küçük j kuralı korunur. */
+        double gmax = 0.0;
+        #pragma omp simd reduction(max:gmax)
+        for (int j = 0; j < nb; j++) {
+            double s = S[j + k] - S[j], r = C[j + k] - C[j];
+            int gecerli = (s < 0.0) & (r >= 3.0) & (r < N);
+            double g = (s * s) / (r * (N - r));
+            gmax = fmax(gmax, gecerli ? g : 0.0);
+        }
+        if (gmax > en) {
+            for (int j = 0; j < nb; j++) {
+                double s = S[j + k] - S[j], r = C[j + k] - C[j];
+                if (s < 0.0 && r >= 3.0 && r < N && (s * s) / (r * (N - r)) == gmax) {
+                    en = gmax; *j_en = j; *d_en = d; *s_en = s; *r_en = r;
+                    break;
+                }
+            }
+        }
+#else
         for (int j = 0; j < nb; j++) {
             double s = S[j + k] - S[j], r = C[j + k] - C[j];
             if (s < 0.0 && r >= 3.0 && r < N) {
@@ -263,6 +290,7 @@ static double bls_periyot(const double *tt, const float *x, int m, double P, con
                 if (s * s > en * q) { en = s * s / q; *j_en = j; *d_en = d; *s_en = s; *r_en = r; }
             }
         }
+#endif
     }
     return en;
 }
