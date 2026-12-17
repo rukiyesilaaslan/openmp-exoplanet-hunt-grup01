@@ -21,7 +21,7 @@
 
 **Z3 — indirgeme.** Σ SR′ ve Σ SR′² `reduction(+)` ile toplanır. Argmax için `(değer, indeks)` yapısı ve `declare reduction(enbuyuk)` yazıldı. Eşitlikte küçük `k` kazanır, böylece seri kodla aynı periyot seçilir.
 
-**Z4 — bayrak ve taskloop.** `yildiz_ara`'ya `ic` parametresi eklendi, iç bölgeler `if(ic)` ile açılır; dış stratejilerde `ic = 0` aşırı aboneliği önler. Task stratejisinde periyot döngüsü `taskloop grainsize(G_PERIYOT)` ile bölünür ve her thread kendi havuz tamponunu kullanır. Grainsize 64–256'da G2 ve G3 seri hızda kaldı (Tablo 6b): libgomp, kuyrukta 64 × p'den fazla görev biriktiğinde yeni görevi hemen oluşturan thread'de çalıştırıyor. Grainsize 512 ile G2 3,41 s'den 1,32 s'ye indi.
+**Z4 — bayrak ve taskloop.** `yildiz_ara`'ya `ic` parametresi eklendi, iç bölgeler `if(ic)` ile açılır; dış stratejilerde `ic = 0` aşırı aboneliği önler. Task stratejisinde periyot döngüsü `taskloop grainsize(G_PERIYOT)` ile bölünür ve her thread kendi havuz tamponunu kullanır. G2 grainsize 64–256'da, G3 64–128'de seri hızda kaldı (Tablo 6b): libgomp, kuyrukta 64 × p'den fazla görev biriktiğinde yeni görevi hemen oluşturan thread'de çalıştırıyor. Grainsize 512 ile G2 3,36 s'den 1,35 s'ye indi.
 
 **İ1 — simd.** Katlama döngüsü ikiye bölündü: kutu indeksini hesaplayan dallanmasız döngü `#pragma omp simd` ile vektörleşir, `S[B[i]] += x[i]` toplaması seri kalır. GCC'nin `floor()` ve double→int dönüşümünü vektörleştirmesi için `-fno-trapping-math` eklendi; sonuçlar değişmedi. G3'te (iç, p = 4) süre 6,8 s'den 4,3 s'ye indi.
 
