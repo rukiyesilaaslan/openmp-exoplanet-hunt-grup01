@@ -15,6 +15,23 @@ PFIZ=$(lscpu -p=socket,core | grep -v '^#' | sort -u | wc -l)
 make clean && make veri ref stratejiler bls_nosimd
 ./olc.sh
 
+# 1b) Tablo 6a/6b: chunk 1 ve taskloop grainsize taraması, p = P_fiz, 3 tekrar, ayrı CSV
+gcc -O3 -march=native -fopenmp -fno-trapping-math -I../ortak -o bls_ic_c1 bls_paralel.c -lm \
+    -DSTRATEJI=3 -DIC_CHUNK=1 -DYONTEM_ADI=\"ic_chunk1\"
+for gs in 64 128 256 2048; do
+  gcc -O3 -march=native -fopenmp -fno-trapping-math -I../ortak -o bls_task_gs$gs bls_paralel.c -lm \
+      -DSTRATEJI=5 -DG_PERIYOT=$gs -DYONTEM_ADI=\"task_taskloop_gs$gs\"
+done
+for g in G2-karisik G3-uzun; do
+  for t in 1 2 3; do
+    for b in bls_ic_c1 bls_task_gs64 bls_task_gs128 bls_task_gs256 bls_task bls_task_gs2048; do
+      BENCH_CSV=../sonuc/olcumler_gs.csv OMP_NUM_THREADS=$PFIZ ./$b -i $g.lcb -o /tmp/p.csv --olc --ref ${g}_seri.csv || echo "HATA $g $b"
+    done
+  done
+done
+python3 degerlendir.py --olcum ../sonuc/olcumler_gs.csv
+rm -f bls_ic_c1 bls_task_gs*
+
 # 2) Derleyici ekseni: Clang ile son strateji (Tablo 1 ve araştırma ekseni)
 if command -v clang >/dev/null; then
   make clean && make CC=clang bls_seri bls_paralel
