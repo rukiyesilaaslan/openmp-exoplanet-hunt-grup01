@@ -175,7 +175,11 @@ Kutu tarama da dallanmasız yazıldı (`-DKUTU_SIMD=1`, `reduction(max)`). Vekt�
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
-**Yapay zekâ:**
+**Yapay zekâ:** Proje geliştirme sürecinde Claude (Anthropic) yalnızca hata ayıklama, söz dizimi kontrolü ve yardımcı betik taslakları için destekleyici bir araç olarak kullanılmıştır.
+
+- **Rukiye Sıla Aslan:** Z1, İ2, strateji 5/6 dağıtım kodu, ölçüm betikleri (olc.sh, sunucu_is.sh) ve Makefile taslakları.
+- **Hayrunnisa Köle:** Z2/Z3, İ1 ve Z4 iç kısım (havuz, taskloop) kod taslakları; rapor bölümü taslağı.
+- **Cemile Yerlikaya:** Bazı terminal komutları, küçük Python betikleri, §7 metni taslağı; derleme sorunlarında hata ayıklama.
 
 **Hazır kod:** `bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları ödev deposundan geldiği gibi kullanılmıştır, değiştirilmemiştir. Başka bir gruptan fikir ya da kod alınmamıştır.
 
