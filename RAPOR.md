@@ -1,13 +1,13 @@
-# Ötegezegen Avı: Grup NN Raporu
+# Ötegezegen Avı: Grup 01 Raporu
 
 > Bu dosya bir şablondur. Köşeli parantez içindeki açıklamalar silinip yerine grubun metni yazılmalıdır. Tablolar dışındaki metin toplamda en çok 1500 kelime olmalıdır. Şekiller `sekil/` klasörüne konmalı ve rapora `![Şekil 1](sekil/...)` biçiminde eklenmelidir.
 
 | Alan | Değer |
 |---|---|
-| Grup | NN |
+| Grup | 01 |
 | Sözcü öğrenci no | 23\*\*\*490 biçiminde |
-| Depo | https://github.com/kullanici/openmp-exoplanet-hunt-grupNN |
-| Gerçek veri | Sektör 61, `grupNN.lcb` |
+| Depo | https://github.com/rukiyesilaaslan/openmp-exoplanet-hunt-grup01 |
+| Gerçek veri | Sektör 61, `grup01.lcb` |
 
 ## 1. Özet
 
