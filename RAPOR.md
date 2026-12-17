@@ -102,13 +102,13 @@
 
 | Alan | Sentetik prova | Gerçek sektör |
 |---|---|---|
-| Grup / sektör | | |
-| Dilimdeki TIC sayısı / indirilen / atlanan | | — |
-| Toplam nokta sayısı | | |
+| Grup / sektör | 01 / sentetik | |
+| Dilimdeki TIC sayısı / indirilen / atlanan | 100 / – / – | — |
+| Toplam nokta sayısı | 1.695.280 | |
 | Süre (s), p = P_fiz | | |
-| Güçlü aday sayısı | | |
-| Bilinen TOI geri bulma (bulunan / dilimdeki) | | |
-| `yanlis_pozitif_adayi` / `incelenecek` | | |
+| Güçlü aday sayısı | 66 | |
+| Bilinen TOI geri bulma (bulunan / dilimdeki) | 32/35 | |
+| `yanlis_pozitif_adayi` / `incelenecek` | 14 / 23 | |
 
 **Tablo 9. İnceleme formları özeti**
 
@@ -129,7 +129,7 @@
 
 | Öğrenci (ad, no: ilk 2 ve son 3 hane, ör. 23\*\*\*490) | Üstlendiği adımlar (Z/İ) | Ortak işe katkısı (indirme, prova, inceleme) |
 |---|---|---|
-| | | |
+| Cemile Yerlikaya, 24\*\*\*839 | İ4 (paralel detrend) | D seri referansı ve doğrulama, `--onbin 10` (İ3), sınıf provası, gerçek dilim, katalog, inceleme formları, veri atıfları |
 | | | |
 | | | |
 
