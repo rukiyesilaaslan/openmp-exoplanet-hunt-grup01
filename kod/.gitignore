@@ -11,3 +11,4 @@ bls_gs*
 *.o
 *.lcb
 *.csv
+bls_nosimd
