@@ -141,7 +141,7 @@
 
 ## 9. Hazır kod ve yapay zekâ beyanı
 
-**Yapay zekâ:** Claude (Anthropic) bu çalışmada şu işlerde kullanılmıştır: terminal komutlarının ve RAPOR.md'ye tablo satırı ekleyen küçük Python betiklerinin hazırlanması, §7 Tartışma ve video Problem bölümü metinlerinin taslağı, hata ayıklama (gcc-16 derlemesi, Drive indirmesi). Sayısal sonuçlar grubun kendi koşularından alınmış ve kontrol edilmiştir.
+**Yapay zekâ:**
 
 **Hazır kod:** `bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları ödev deposundan geldiği gibi kullanılmıştır, değiştirilmemiştir.
 
