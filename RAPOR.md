@@ -62,7 +62,11 @@ Kutu tarama da dallanmasız yazıldı (`-DKUTU_SIMD=1`, `reduction(max)`). Vekt�
 
 Geliştirme makinesinde p = 6 için iç içe strateji G1'de biraz daha hızlı olsa da (1,68 s) G3'te geride kaldı (1,33 s), çünkü tek yıldızda dış takımın yarısı boşta kalır. `task` + `taskloop`, grainsize 256 ve altında libgomp'un görev sınırı nedeniyle seriye düştü (2.2); 512'de bile G3'te hibritten yavaştı (1,05 s). Hibrit G1'de dış paralellik, G2'de yalnız iç strateji düzeyinde kaldı, G3'te ise en hızlıydı (1,90 / 1,78 / 0,85 s). Üç girdide de iyi çalışan tek seçenek olduğu için `bls_paralel` hibrit (`STRATEJI 6`) olarak derlenmektedir. Sunucu ölçümleri Tablo 2–6'dadır.
 
-**Diğer ileri adımlar.** İ4'te detrend'in kayan medyan döngüsü paralelleştirildi: her noktanın penceresi ikili aramayla bağımsız bulunur (etkisi Tablo 5). İ3 (`--onbin 10`) sonuçları Tablo 7 ve §7'dedir. İ5 yapılmamıştır.
+**Diğer ileri adımlar.** İ3 (`--onbin 10`) sonuçları Tablo 7 ve §7'dedir. İ5 yapılmamıştır.
+
+### 2.4 Paralel detrend (İ4)
+
+Detrend aşamasındaki kayan medyan hesabı her veri noktası için birbirinden bağımsız olduğundan, bu döngü `#pragma omp parallel for` ile paralelleştirilmiştir. Buna karşılık parlama eleme ve ortalama sıfırlama adımlarında kullanılan MAD ve ortalama hesapları bilinçli olarak seri bırakılmıştır; çünkü bu kısımlarda `reduction` kullanmak kayan nokta toplama sırasını değiştirerek elde edilen spektrumun seri referans çıktısından sapmasına yol açabilmektedir. Paralel detrend adımının seri payına ve performansa etkisi **Tablo 5**'te verilmiştir.
 
 ## 3. Ölçüm ortamı
 
