@@ -11,11 +11,16 @@
 
 [3–5 cümle: seçilen son strateji, G2'de p = P_fiz için elde edilen hızlanma, D kümesindeki geri bulma oranı ve dilimde bulunan güçlü aday sayısı.]
 
+
 ## 2. Paralelleştirme stratejisi
 
-[Z1–Z4 adımlarının nasıl gerçeklendiği anlatılmalıdır. Z4 kararı ölçümle gerekçelendirilmelidir: hangi strateji neden seçilmiştir, diğerleri hangi girdide neden geride kalmıştır. Yapılan ileri adımlar (İ1–İ5) belirtilmelidir.]
+### 2.1 Yıldızlar arası paralellik (Z1, İ2)
 
-### 2.x Tek yıldızın içi (Z2, Z3, İ1, Z4 iç kısım)
+Yıldızlar birbirinden bağımsız olduğundan ilk adımda `hepsini_isle` içindeki yıldız döngüsü paralelleştirildi. Her yıldız sonucunu kendi `c[k]` satırına yazdığı için paylaşılan yazma yoktur ve çıktı sırası değişmez. `static`, `dynamic,1` ve `guided` aynı kaynaktan `schedule(runtime)` ile denendi (Tablo 6). Yıldızların maliyeti nokta sayısı ve gözlem süresiyle çok değiştiğinden `static` dengesiz kalır. İ2'de yıldızlar tahmini maliyete (n × T) göre azalan sırayla dağıtıldı (LPT): pahalı yıldızlar başta başladığı için sonda tek thread'in uzun bir yıldızla kalması önlenir.
+
+Dış paralellik G1'de (64 benzer yıldız) iyi ölçeklenir. G2'de ise bir yıldız işin yaklaşık yarısıdır ve hızlanma bu yıldızın süresiyle sınırlanır; G3'teki tek yıldızda hiç hızlanma yoktur. Bu durum iç paralelliği (2.2) gerektirdi.
+
+### 2.2 Tek yıldızın içi (Z2, Z3, İ1, Z4 iç kısım)
 
 **Z2 — periyot döngüsü.** `yildiz_ara` içindeki periyot döngüsü `schedule(dynamic, IC_CHUNK)` ile paylaştırıldı. Her `sr[k]` yalnız kendi hücresine yazıldığından spektrum seriyle aynıdır. Katlama tamponları (`S`, `C`, `B`) her thread için bir kez ayrılır. Büyük periyotlar daha pahalı olduğundan `dynamic` seçildi. Chunk 1–256 arası fark %5'in altında kaldı (Tablo 6a), varsayılan 64'tür. Medyan (`q`) ve `srd` döngüleri de paraleldir; medyan tamponu thread'e özeldir.
 
@@ -50,6 +55,14 @@ Kutu tarama da dallanmasız yazıldı (`-DKUTU_SIMD=1`, `reduction(max)`). Vekt�
 |---|---|---|---|---|---|
 | G2-karisik (s) | 3,40 | 3,37 | 3,36 | 1,35 | 1,41 |
 | G3-uzun (s) | 3,41 | 3,28 | 0,81 | 0,81 | 0,85 |
+
+### 2.3 Son strateji (Z4): hibrit
+
+Üç Z4 seçeneği karşılaştırıldı: iç içe `parallel for` (dışta 2, içte p/2 thread), `task` + `taskloop` ve hibrit. Hibritte maliyeti toplamın 1/p'sinden büyük yıldızlar sırayla ve iç paralellikle işlenir, kalanlar dış `dynamic,1` ile dağıtılır. Böylece G2'nin büyük yıldızı ve G3 tüm thread'leri kullanırken, G1 ve gerçek dilim gibi benzer yıldızlı girdilerde strateji kendiliğinden dış paralelliğe döner.
+
+Geliştirme makinesinde p = 6 için iç içe strateji G1'de biraz daha hızlı olsa da (1,68 s) G3'te geride kaldı (1,33 s), çünkü tek yıldızda dış takımın yarısı boşta kalır. `task` + `taskloop`, grainsize 256 ve altında libgomp'un görev sınırı nedeniyle seriye düştü (2.2); 512'de bile G3'te hibritten yavaştı (1,05 s). Hibrit G1'de dış paralellik, G2'de yalnız iç strateji düzeyinde kaldı, G3'te ise en hızlıydı (1,90 / 1,78 / 0,85 s). Üç girdide de iyi çalışan tek seçenek olduğu için `bls_paralel` hibrit (`STRATEJI 6`) olarak derlenmektedir. Sunucu ölçümleri Tablo 2–6'dadır.
+
+**Diğer ileri adımlar.** İ4'te detrend'in kayan medyan döngüsü paralelleştirildi: her noktanın penceresi ikili aramayla bağımsız bulunur (etkisi Tablo 5). İ3 (`--onbin 10`) sonuçları Tablo 7 ve §7'dedir. İ5 yapılmamıştır.
 
 ## 3. Ölçüm ortamı
 
