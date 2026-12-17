@@ -121,7 +121,13 @@
 
 ## 7. Tartışma
 
-[Karşılaşılan sorunlar, beklenmeyen sonuçlar ve daha fazla zaman olsaydı denenecekler.]
+**Derleme ve platform.** Dizüstünde (macOS) Apple clang `-fopenmp` seçeneğini desteklemediğinden derleme Homebrew gcc-16 ile yapılmıştır. [SDK sorununu kısaca yaz] Bu platformda libgomp thread bağlamayı desteklemediği için `OMP_PLACES` ve `OMP_PROC_BIND` etkisiz kalmıştır; bu nedenle P/E çekirdek farkına ilişkin yorum sunucu ölçümlerine dayandırılmıştır.
+
+**Önceden binleme (İ3).** `--onbin 10`, D kümesinde dizüstü ölçümünde süreyi 48,6 s'den 14,2 s'ye (yaklaşık 3,4 kat) indirmiş, geri bulma oranı ise değişmemiştir (95/124, 0,766). 2 dakikalık örneklemin 10 dakikalık kutulara indirilmesi, bu sentetik kümede tespit duyarlılığını etkilememiştir.
+
+**Geri bulmadaki zayıf noktalar.** Geri bulma S/N 5–10 aralığında 0,44'e düşmektedir. En belirgin kayıp `aktif_gezegen` senaryosundadır (9/23, 0,39): güçlü leke dönmesi detrend adımını zorlamaktadır. Sistematik sinyallerin 14/19'unda momentum boşaltma periyodu (ya da harmoniği) bulunmuş, örten çiftlerin 27/27'si bayraklanmıştır. Daha fazla zaman olsaydı aktif yıldızlar için detrend penceresinin uyarlanması denenebilirdi.
+
+**Sınıf provası.** 100 yıldızlık sentetik dilimde bilinen TOI geri bulma 32/35, güçlü aday sayısı 66'dır; gerçek sektör sonuçları Tablo 8'in ikinci sütunundadır.
 
 ## 8. Görev dağılımı
 
