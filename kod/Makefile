@@ -22,6 +22,8 @@ bls_paralel: bls_paralel.c $(BENCH)/bench.h        # son strateji (Z4): hibrit
 	$(PAR) -DSTRATEJI=6 -DYONTEM_ADI=\"son_hibrit\"
 bls_task: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=5 -DG_PERIYOT=512 -DYONTEM_ADI=\"task_taskloop_gs512\"
+bls_nosimd: bls_paralel.c $(BENCH)/bench.h      # İ1 karşılaştırması: -fno-trapping-math yok, katlama vektörleşmez
+	$(CC) $(CFLAGS) -I$(BENCH) -o $@ bls_paralel.c -lm -DSTRATEJI=6 -DYONTEM_ADI=\"hibrit_simdsiz\"
 bls_dis_static: bls_paralel.c $(BENCH)/bench.h
 	$(PAR) -DSTRATEJI=1 -DSCHED_TUR=omp_sched_static -DSCHED_CHUNK=0 -DYONTEM_ADI=\"dis_static\"
 bls_dis_dyn: bls_paralel.c $(BENCH)/bench.h
@@ -76,7 +78,7 @@ dogrula: bls_seri kucuk.lcb
 	$(PY) degerlendir.py --aday kucuk_seri.csv --gercek kucuk_gercek.csv
 
 clean:
-	rm -f bls_seri $(STRATEJILER) *.o
+	rm -f bls_seri $(STRATEJILER) bls_nosimd *.o
 
 temizle: clean
 	rm -f *.lcb *_gercek.csv *_toi.csv *_seri.csv

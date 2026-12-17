@@ -10,7 +10,7 @@ PFIZ=$(lscpu -p=socket,core | grep -v '^#' | sort -u | wc -l)
 PMANT=$(nproc)
 PLER=${PLER:-$(printf "%s\n" 1 2 4 8 16 $PFIZ $PMANT | awk -v m=$PMANT '$1<=m' | sort -n -u)}
 PROG=${PROG-"bls_dis_static bls_dis_dyn bls_dis_guided bls_dis_lpt bls_ic bls_icice bls_hibrit bls_paralel"}
-EKSTRA=${EKSTRA-"bls_ic_c16 bls_ic_c256 bls_ic_seridetrend"}
+EKSTRA=${EKSTRA-"bls_ic_c16 bls_ic_c256 bls_ic_seridetrend bls_nosimd"}
 GIRDILER=${GIRDILER:-"G1-ffi G2-karisik G3-uzun"}
 echo "P_fiz=$PFIZ P_mant=$PMANT p listesi: $(echo $PLER) kayıt: $BENCH_CSV"
 
