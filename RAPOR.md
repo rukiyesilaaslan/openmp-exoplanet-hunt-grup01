@@ -121,7 +121,7 @@
 
 ## 7. Tartışma
 
-**Derleme ve platform.** Dizüstünde (macOS) Apple clang `-fopenmp` seçeneğini desteklemediğinden derleme Homebrew gcc-16 ile yapılmıştır. [SDK sorununu kısaca yaz] Bu platformda libgomp thread bağlamayı desteklemediği için `OMP_PLACES` ve `OMP_PROC_BIND` etkisiz kalmıştır; bu nedenle P/E çekirdek farkına ilişkin yorum sunucu ölçümlerine dayandırılmıştır.
+**Derleme ve platform.** Dizüstünde (macOS) Apple clang `-fopenmp` seçeneğini desteklemediğinden derleme Homebrew gcc-16 ile yapılmıştır. Bu platformda libgomp thread bağlamayı desteklemediği için `OMP_PLACES` ve `OMP_PROC_BIND` etkisiz kalmıştır; bu nedenle P/E çekirdek farkına ilişkin yorum sunucu ölçümlerine dayandırılmıştır.
 
 **Önceden binleme (İ3).** `--onbin 10`, D kümesinde dizüstü ölçümünde süreyi 48,6 s'den 14,2 s'ye (yaklaşık 3,4 kat) indirmiş, geri bulma oranı ise değişmemiştir (95/124, 0,766). 2 dakikalık örneklemin 10 dakikalık kutulara indirilmesi, bu sentetik kümede tespit duyarlılığını etkilememiştir.
 
