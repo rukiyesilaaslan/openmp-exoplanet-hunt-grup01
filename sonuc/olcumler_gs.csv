@@ -1,0 +1,13 @@
+problem,yontem,girdi,p,derleyici,places,bind,sure_s,metrik_adi,metrik,dogru,makine,zaman
+kolektif_otegezegen,ic_chunk1,G2-karisik.lcb,8,gcc-13.3,cores,close,1.428168,yildiz/s,5.60158,1,MSI,2026-12-24T01:37:01
+kolektif_otegezegen,task_taskloop_gs64,G2-karisik.lcb,8,gcc-13.3,cores,close,3.283405,yildiz/s,2.4365,1,MSI,2026-12-24T01:37:21
+kolektif_otegezegen,task_taskloop_gs128,G2-karisik.lcb,8,gcc-13.3,cores,close,3.294459,yildiz/s,2.42832,1,MSI,2026-12-24T01:37:44
+kolektif_otegezegen,task_taskloop_gs256,G2-karisik.lcb,8,gcc-13.3,cores,close,1.349023,yildiz/s,5.93022,1,MSI,2026-12-24T01:37:52
+kolektif_otegezegen,task_taskloop_gs512,G2-karisik.lcb,8,gcc-13.3,cores,close,1.436449,yildiz/s,5.56929,1,MSI,2026-12-24T01:38:01
+kolektif_otegezegen,task_taskloop_gs2048,G2-karisik.lcb,8,gcc-13.3,cores,close,1.457686,yildiz/s,5.48815,1,MSI,2026-12-24T01:38:13
+kolektif_otegezegen,ic_chunk1,G3-uzun.lcb,8,gcc-13.3,cores,close,0.759693,yildiz/s,1.31632,1,MSI,2026-12-24T01:38:17
+kolektif_otegezegen,task_taskloop_gs64,G3-uzun.lcb,8,gcc-13.3,cores,close,3.009672,yildiz/s,0.332262,1,MSI,2026-12-24T01:38:35
+kolektif_otegezegen,task_taskloop_gs128,G3-uzun.lcb,8,gcc-13.3,cores,close,0.853967,yildiz/s,1.17101,1,MSI,2026-12-24T01:38:41
+kolektif_otegezegen,task_taskloop_gs256,G3-uzun.lcb,8,gcc-13.3,cores,close,0.858567,yildiz/s,1.16473,1,MSI,2026-12-24T01:38:49
+kolektif_otegezegen,task_taskloop_gs512,G3-uzun.lcb,8,gcc-13.3,cores,close,0.852760,yildiz/s,1.17266,1,MSI,2026-12-24T01:38:54
+kolektif_otegezegen,task_taskloop_gs2048,G3-uzun.lcb,8,gcc-13.3,cores,close,0.886535,yildiz/s,1.12799,1,MSI,2026-12-24T01:38:59
