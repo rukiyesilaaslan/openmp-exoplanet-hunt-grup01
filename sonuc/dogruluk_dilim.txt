@@ -1,0 +1,2 @@
+Doğruluk: 36/36 yıldız referansla uyumlu (adayda 719 yıldız; yalnız referanstakiler denetlendi)
+OZET dogru=1

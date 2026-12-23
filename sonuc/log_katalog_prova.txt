@@ -1,0 +1,3 @@
+1 dosya, 100 yıldız
+TOI geri bulma: 32/35 (katalogdaki, periyodu 0,5-13 g olan TOI yıldızları)
+../sonuc/katalog_prova_grup01.csv: bilinen_toi=32, incelenecek=23, yanlis_pozitif_adayi=14, zayif=31

@@ -1,0 +1,4 @@
+
+libgomp: Affinity not supported on this configuration
+grup01.lcb: 719 yıldız, 11208011 nokta, p = 8
+süre: 111.930 s  (6.42 yıldız/s)
