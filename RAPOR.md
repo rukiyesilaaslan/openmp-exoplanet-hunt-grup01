@@ -25,9 +25,9 @@ Dış paralellik G1'de (64 benzer yıldız) iyi ölçeklenir. G2'de ise bir yıl
 
 **Z3 — indirgeme.** Σ SR′ ve Σ SR′² `reduction(+)` ile toplanır. Argmax için `(değer, indeks)` yapısı ve `declare reduction(enbuyuk)` yazıldı. Eşitlikte küçük `k` kazanır, böylece seri kodla aynı periyot seçilir.
 
-**Z4 — bayrak ve taskloop.** `yildiz_ara`'ya `ic` parametresi eklendi, iç bölgeler `if(ic)` ile açılır; dış stratejilerde `ic = 0` aşırı aboneliği önler. Task stratejisinde periyot döngüsü `taskloop grainsize(G_PERIYOT)` ile bölünür ve her thread kendi havuz tamponunu kullanır. G2 grainsize 64–256'da, G3 64–128'de seri hızda kaldı (Tablo 6b): libgomp, kuyrukta 64 × p'den fazla görev biriktiğinde yeni görevi hemen oluşturan thread'de çalıştırıyor. Grainsize 512 ile G2 3,36 s'den 1,35 s'ye indi.
+**Z4 — bayrak ve taskloop.** `yildiz_ara`'ya `ic` parametresi eklendi, iç bölgeler `if(ic)` ile açılır; dış stratejilerde `ic = 0` aşırı aboneliği önler. Task stratejisinde periyot döngüsü `taskloop grainsize(G_PERIYOT)` ile bölünür ve her thread kendi havuz tamponunu kullanır. G2 grainsize 64–128'de, G3 64'te seri hızda kaldı (Tablo 6b): libgomp, kuyrukta 64 × p'den fazla görev biriktiğinde yeni görevi hemen oluşturan thread'de çalıştırıyor. Grainsize 512 ile G2 3,28 s'den 1,44 s'ye indi.
 
-**İ1 — simd.** Katlama döngüsü ikiye bölündü: kutu indeksini hesaplayan dallanmasız döngü `#pragma omp simd` ile vektörleşir, `S[B[i]] += x[i]` toplaması seri kalır. GCC'nin `floor()` ve double→int dönüşümünü vektörleştirmesi için `-fno-trapping-math` eklendi; sonuçlar değişmedi. G3'te (iç, p = 4) süre 6,8 s'den 4,3 s'ye indi.
+**İ1 — simd.** Katlama döngüsü ikiye bölündü: kutu indeksini hesaplayan dallanmasız döngü `#pragma omp simd` ile vektörleşir, `S[B[i]] += x[i]` toplaması seri kalır. GCC'nin `floor()` ve double→int dönüşümünü vektörleştirmesi için `-fno-trapping-math` eklendi; sonuçlar değişmedi. p = 8'de hibritin süresi simd ile G2'de 2,52 s'den 1,68 s'ye, G3'te 1,07 s'den 0,74 s'ye indi (Tablo 6).
 
 `-fopt-info-vec` çıktısı (`bls_periyot`):
 
@@ -40,20 +40,20 @@ bls_paralel.c:269: optimized: loop vectorized using 32 byte vectors   (kutu tara
 bls_paralel.c:278: missed: not vectorized: control flow in loop       (ilk j araması, break)
 ```
 
-Kutu tarama da dallanmasız yazıldı (`-DKUTU_SIMD=1`, `reduction(max)`). Vektörleşti ve sonuçlar uyumlu kaldı, ancak daha yavaş çıktı (p = 6: G1 1,43 → 2,11 s, G2 1,36 → 1,50 s). Dallı sürüm bölmeyi yalnız iyileşmede yapar, bu yüzden varsayılan dallı taramadır (`KUTU_SIMD = 0`).
+Kutu tarama da dallanmasız yazıldı (`-DKUTU_SIMD=1`, `reduction(max)`). Vektörleşti ve sonuçlar uyumlu kaldı, ancak daha yavaş çıktı (ayrı bir makinede, `bls_ic`, p = 6: G1 1,43 → 2,11 s, G2 1,36 → 1,50 s). Dallı sürüm bölmeyi yalnız iyileşmede yapar, bu yüzden varsayılan dallı taramadır (`KUTU_SIMD = 0`).
 
-**Tablo 6a. İç döngü chunk boyu, G3-uzun, `bls_ic`, p = 4 (geliştirme makinesi)**
+**Tablo 6a. İç döngü chunk boyu, G3-uzun, p = 8 (dizüstü)**
 
 | chunk | 1 | 16 | 64 | 256 |
 |---|---|---|---|---|
-| süre (s) | 3,02 | 3,16 | 3,19 | 3,17 |
+| süre (s) | 0,760 | 0,756 | 0,754 | 0,726 |
 
-**Tablo 6b. taskloop grainsize, STRATEJI 5, p = 6, 3 tekrarın ortalaması (geliştirme makinesi)**
+**Tablo 6b. taskloop grainsize, STRATEJI 5, p = 8, tek ölçüm (dizüstü)**
 
 | grainsize | 64 | 128 | 256 | 512 | 2048 |
 |---|---|---|---|---|---|
-| G2-karisik (s) | 3,40 | 3,37 | 3,36 | 1,35 | 1,41 |
-| G3-uzun (s) | 3,41 | 3,28 | 0,81 | 0,81 | 0,85 |
+| G2-karisik (s) | 3,28 | 3,29 | 1,35 | 1,44 | 1,46 |
+| G3-uzun (s) | 3,01 | 0,85 | 0,86 | 0,85 | 0,89 |
 
 ### 2.3 Son strateji (Z4): hibrit
 
