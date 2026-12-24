@@ -172,7 +172,7 @@ WSL2 çekirdek yapısını 6 çekirdek × 2 thread olarak gösterir; P_fiz Windo
 | Paralel (son strateji) | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | 49,2 |
 | Paralel + `--onbin 10` (İ3) | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | 15,6 |
 
-[Paralel sürümün seri sürümle aynı adayları verip vermediği; `--onbin` kullanıldıysa geri bulmadaki değişim.]
+Paralel sürüm D kümesinde 240/240 yıldızda seri referansla uyumludur. `--onbin 10` ile süre 49,2 s'den 15,6 s'ye indi, geri bulma oranı (95/124) değişmedi.
 
 ## 6. Gerçek veri sonucu
 
