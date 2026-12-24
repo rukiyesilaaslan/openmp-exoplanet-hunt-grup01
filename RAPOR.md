@@ -172,7 +172,7 @@ WSL2 çekirdek yapısını 6 çekirdek × 2 thread olarak gösterir; P_fiz Windo
 | Paralel (son strateji) | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | 49,2 |
 | Paralel + `--onbin 10` (İ3) | 12/27 (0,44) | 31/36 (0,86) | 52/61 (0,85) | 95/124 (0,77) | 1/70 (0,014) | 15,6 |
 
-[Paralel sürümün seri sürümle aynı adayları verip vermediği; `--onbin` kullanıldıysa geri bulmadaki değişim.]
+Paralel sürüm seri referansla 240/240 yıldızda uyumludur. `--onbin 10` süreyi 49,2 s'den 15,6 s'ye indirdi, geri bulma (95/124) değişmedi.
 
 ## 6. Gerçek veri sonucu
 
@@ -192,26 +192,26 @@ Tablo 7 ve 8'deki süreler dizüstünde (MacBook Air, gcc-16, p = 8) ölçülmü
 
 **Tablo 9. İnceleme formları özeti**
 
-| TIC | Periyot (g) | Derinlik (ppm) | SDE | Bayraklar | Grubun kararı | Diğer grubun kararı |
-|---|---|---|---|---|---|---|
-| 231819720 | 0,5269 | 836 | 10,6 | yok | | |
-| 140390210 | 0,5170 | 11559 | 9,3 | yok | | |
-| 173139598 | 0,5769 | 12226 | 8,5 | yok | | |
-| 340634383 | 2,0268 | 1723 | 8,5 | yok | | |
-| 431909278 | 0,5108 | 364 | 8,4 | yok | | |
-| 94000461 | 0,6602 | 26128 | 8,3 | yok | | |
-| 40612150 | 0,6732 | 3363 | 8,2 | yok | | |
-| 2132926 | 0,6339 | 1498 | 8,0 | yok | | |
-| 279157426 | 11,9528 | 6340 | 7,9 | yok | | |
-| 271413876 | 8,0088 | 19895 | 7,3 | yok | | |
+| TIC | Periyot (g) | Derinlik (ppm) | SDE | Bayraklar | Grubun kararı |
+|---|---|---|---|---|---|
+| 231819720 | 0,5269 | 836 | 10,6 | yok | Aletsel/değişkenlik |
+| 140390210 | 0,5170 | 11559 | 9,3 | yok | Belirsiz |
+| 173139598 | 0,5769 | 12226 | 8,5 | yok | Aletsel/değişkenlik |
+| 340634383 | 2,0268 | 1723 | 8,5 | yok | Gezegen adayı |
+| 431909278 | 0,5108 | 364 | 8,4 | yok | Belirsiz |
+| 94000461 | 0,6602 | 26128 | 8,3 | yok | Aletsel/değişkenlik |
+| 40612150 | 0,6732 | 3363 | 8,2 | yok | Belirsiz |
+| 2132926 | 0,6339 | 1498 | 8,0 | yok | Aletsel/değişkenlik |
+| 279157426 | 11,9528 | 6340 | 7,9 | yok | Aletsel/değişkenlik |
+| 271413876 | 8,0088 | 19895 | 7,3 | yok | Belirsiz |
 
-[Dilimde öne çıkan adaylar ve inceleme formlarındaki kararların gerekçesi.]
+Öne çıkan gezegen adayı TIC 340634383'tür (P = 2,03 g): katlanmış eğride çukur belirgin, ikincil tutulma yok; ExoFOP'ta CTOI olarak kayıtlı. Diğer formlar değişkenlik, sistematik ya da belirsiz olarak değerlendirildi.
 
 ## 7. Tartışma
 
 **Derleme ve platform.** Dizüstünde (macOS) Apple clang `-fopenmp` seçeneğini desteklemediğinden derleme Homebrew gcc-16 ile yapılmıştır. Bu platformda libgomp thread bağlamayı desteklemediği için `OMP_PLACES` ve `OMP_PROC_BIND` etkisiz kalmıştır; bu nedenle P/E çekirdek farkına ilişkin yorum §4'teki ölçümlere dayandırılmıştır.
 
-**Önceden binleme (İ3).** `--onbin 10`, D kümesinde dizüstü ölçümünde süreyi 48,6 s'den 14,2 s'ye (yaklaşık 3,4 kat) indirmiş, geri bulma oranı ise değişmemiştir (95/124, 0,766). 2 dakikalık örneklemin 10 dakikalık kutulara indirilmesi, bu sentetik kümede tespit duyarlılığını etkilememiştir.
+**Önceden binleme (İ3).** `--onbin 10`, D kümesinde dizüstü ölçümünde süreyi 49,2 s'den 15,6 s'ye (yaklaşık 3,2 kat) indirmiş, geri bulma oranı ise değişmemiştir (95/124, 0,766).
 
 **Geri bulmadaki zayıf noktalar.** Geri bulma S/N 5–10 aralığında 0,44'e düşmektedir. En belirgin kayıp `aktif_gezegen` senaryosundadır (9/23, 0,39): güçlü leke dönmesi detrend adımını zorlamaktadır. Sistematik sinyallerin 14/19'unda momentum boşaltma periyodu (ya da harmoniği) bulunmuş, örten çiftlerin 27/27'si bayraklanmıştır. Daha fazla zaman olsaydı aktif yıldızlar için detrend penceresinin uyarlanması denenebilirdi.
 
@@ -233,7 +233,7 @@ Tablo 7 ve 8'deki süreler dizüstünde (MacBook Air, gcc-16, p = 8) ölçülmü
 
 - **Rukiye Sıla Aslan:** Z1, İ2, strateji 5/6 dağıtım kodu, ölçüm betikleri (olc.sh, sunucu_is.sh) ve Makefile taslakları; §1, §2.1, §2.3, §3 ve §4 metin taslakları, tablo doldurma ve grafik betiği (`hizlanma_ciz.py`).
 - **Hayrunnisa Köle:** Z2/Z3, İ1 ve Z4 iç kısım (havuz, taskloop) kod taslakları; rapor bölümü taslağı.
-- **Cemile Yerlikaya:** Bazı terminal komutları, küçük Python betikleri, §7 metni taslağı; derleme sorunlarında hata ayıklama.
+- **Cemile Yerlikaya:** Bazı terminal komutları, küçük Python betikleri, §5–§7 metni ve inceleme formu taslakları; derleme sorunlarında hata ayıklama.
 
 **Hazır kod:** `bls_seri.c`, `ortak/bench.h` ve `kod/*.py` yardımcı araçları ödev deposundan geldiği gibi kullanılmıştır, değiştirilmemiştir. Başka bir gruptan fikir ya da kod alınmamıştır.
 
