@@ -15,7 +15,7 @@ Son strateji hibrittir: maliyeti yüksek yıldızlar iç, kalanlar dış paralel
 
 ### 2.1 Yıldızlar arası paralellik (Z1, İ2)
 
-Yıldızlar birbirinden bağımsız olduğundan ilk adımda `hepsini_isle` içindeki yıldız döngüsü paralelleştirildi. Her yıldız sonucunu kendi `c[k]` satırına yazdığı için paylaşılan yazma yoktur ve çıktı sırası değişmez. `static`, `dynamic,1` ve `guided` aynı kaynaktan `schedule(runtime)` ile denendi (Tablo 6). Yıldızların maliyeti nokta sayısı ve gözlem süresiyle çok değiştiğinden `static` dengesiz kalır. İ2'de yıldızlar tahmini maliyete (n × T) göre azalan sırayla dağıtıldı (LPT): pahalı yıldızlar başta başladığı için sonda tek thread'in uzun bir yıldızla kalması önlenir.
+Yıldızlar birbirinden bağımsız olduğundan ilk adımda `hepsini_isle` içindeki yıldız döngüsü paralelleştirildi. Her yıldız sonucunu kendi `c[k]` satırına yazdığı için paylaşılan yazma yoktur ve çıktı sırası değişmez. `static`, `dynamic,1` ve `guided` aynı kaynaktan `schedule(runtime)` ile denendi (Tablo 6). Yıldızların maliyeti nokta sayısı ve gözlem süresiyle değiştiğinden `static` dengesiz kalabilir: G2'de p = 2 iken `static` 5,57 s, `dynamic,1` 4,36 s sürdü. İ2'de yıldızlar tahmini maliyete (n × T) göre azalan sırayla dağıtıldı (LPT); amaç pahalı yıldızın sona kalmasını önlemektir. p = 8'de ise G2'de dış stratejiler arasındaki fark LPT dahil yaklaşık %4'te kaldı, çünkü süreyi en büyük yıldız belirler.
 
 Dış paralellik G1'de (64 benzer yıldız) iyi ölçeklenir. G2'de ise bir yıldız işin yaklaşık yarısıdır ve hızlanma bu yıldızın süresiyle sınırlanır; G3'teki tek yıldızda hiç hızlanma yoktur. Bu durum iç paralelliği (2.2) gerektirdi.
 
